@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Our Statistics</h1>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number" id="stat1">0</div>
+                <p class="stat-label">Projects Completed</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="stat2">0</div>
+                <p class="stat-label">Happy Clients</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="stat3">0</div>
+                <p class="stat-label">Team Members</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="stat4">0</div>
+                <p class="stat-label">Awards Won</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Trigger animations when page loads
+        window.addEventListener('load', () => {
+            animateCounter('stat1', 1234);
+            animateCounter('stat2', 567);
+            animateCounter('stat3', 89);
+            animateCounter('stat4', 42);
+        });
+    </script>
+</body>
+</html>

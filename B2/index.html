@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Decoder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>String Decoder</h1>
+            <p class="subtitle">Calculate the number of ways to decode a string</p>
+            
+            <div class="input-section">
+                <label for="inputString">Enter string (digits and *):</label>
+                <input 
+                    type="text" 
+                    id="inputString" 
+                    placeholder="e.g., *1, 12*3, ***" 
+                    value="*1"
+                    class="input-field"
+                >
+                <button id="decodeBtn" class="btn">Calculate Decodings</button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-box">
+                    <p class="result-label">Number of Possible Decodings:</p>
+                    <div class="result-number" id="resultValue">0</div>
+                </div>
+                <div class="info-box">
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li>Each digit maps to a letter (1→A, 2→B, ..., 26→Z)</li>
+                        <li>Wildcard (*) can represent any digit (0-9 or specifically 1-6 in pairs)</li>
+                        <li>The function counts all valid decodings</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <p class="error-message" id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const inputField = document.getElementById('inputString');
+        const decodeBtn = document.getElementById('decodeBtn');
+        const resultSection = document.getElementById('resultSection');
+        const errorSection = document.getElementById('errorSection');
+        const resultValue = document.getElementById('resultValue');
+        const errorMessage = document.getElementById('errorMessage');
+
+        function performDecode() {
+            const input = inputField.value.trim();
+            errorSection.style.display = 'none';
+            resultSection.style.display = 'none';
+
+            if (!input) {
+                showError('Please enter a string');
+                return;
+            }
+
+            if (!/^[0-9*]+$/.test(input)) {
+                showError('String must contain only digits and asterisks (*)');
+                return;
+            }
+
+            try {
+                const result = numDecodings(input);
+                resultValue.textContent = result.toLocaleString();
+                resultSection.style.display = 'block';
+            } catch (e) {
+                showError('Error: ' + e.message);
+            }
+        }
+
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorSection.style.display = 'block';
+        }
+
+        decodeBtn.addEventListener('click', performDecode);
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performDecode();
+        });
+
+        // Auto-run with default value
+        performDecode();
+    </script>
+</body>
+</html>
